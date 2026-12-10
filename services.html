@@ -16,22 +16,24 @@
 </header>
 
 <nav class="navbar">
-    <a href="index.html" class="logo">
+    <a href="{% url 'home' %}" class="logo">
         New Winchester
         <span>Animal Clinic</span>
     </a>
 
     <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="services.html">Our Services</a>
-        <a href="appointments.html">Appointments</a>
-        <a href="about_us.html">About Us</a>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'services' %}">Our Services</a>
+        <a href="{% url 'appointments' %}">Appointments</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'intake' %}">Client Intake</a>
     </div>
 
-    <a href="appointments.html" class="nav-button">
+    <a href="{% url 'appointments' %}" class="nav-button">
         Schedule a Visit
     </a>
 </nav>
+
 
 <main>
 
