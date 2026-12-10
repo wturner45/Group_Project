@@ -1,9 +1,29 @@
 from django.shortcuts import render
-from .forms import ContactForm
+from django.utils import timezone
+
+from .availability import available_slots
+from .forms import AvailabilityForm, ContactForm
 
 
 def home(request):
     return render(request, 'index.html')
+
+
+def appointments(request):
+    now = timezone.now()
+    today = timezone.localtime(now, timezone.get_default_timezone()).date()
+    selected_date = today
+    form = AvailabilityForm(initial={"date": today})
+    if "date" in request.GET:
+        form = AvailabilityForm(request.GET)
+        selected_date = form.cleaned_data["date"] if form.is_valid() else None
+
+    slots = available_slots(selected_date, now=now) if selected_date else []
+    return render(
+        request,
+        "appointments.html",
+        {"availability_form": form, "selected_date": selected_date, "slots": slots},
+    )
 
 
 def intake(request):
