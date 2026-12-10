@@ -8,6 +8,13 @@ from .forms import AvailabilityForm, ContactForm
 def home(request):
     return render(request, 'index.html')
 
+def services(request):
+    return render(request, "services.html")
+
+
+def about_us(request):
+    return render(request, "about_us.html")
+
 
 def appointments(request):
     now = timezone.now()
