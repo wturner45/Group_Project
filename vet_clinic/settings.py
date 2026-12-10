@@ -33,11 +33,7 @@ ROOT_URLCONF = "vet_clinic.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-christina/html-css-updates
         "DIRS": [BASE_DIR],
-
-        "DIRS": [],
- main
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [

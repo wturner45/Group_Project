@@ -1,5 +1,14 @@
 from django import forms
 
+
+class AvailabilityForm(forms.Form):
+    date = forms.DateField(
+        label="Appointment date",
+        input_formats=["%Y-%m-%d"],
+        widget=forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
+    )
+
+
 class ContactForm(forms.Form):
     name = forms.CharField(max_length=100, label="Your Name")
     email = forms.EmailField(label="Email Address")

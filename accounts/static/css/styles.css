@@ -319,6 +319,65 @@ body {
     white-space: nowrap;
 }
 
+.availability-panel {
+    max-width: 72rem;
+    margin: 2rem auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--sage);
+    border-radius: 12px;
+    background: white;
+}
+
+.availability-panel h2,
+.availability-panel h3 {
+    color: var(--green);
+}
+
+.availability-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.availability-form label {
+    display: block;
+    margin-bottom: .25rem;
+    font-weight: 600;
+}
+
+.availability-form input {
+    padding: .65rem;
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.availability-form button {
+    margin-top: 1.5rem;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.availability-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: .5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.availability-slots li {
+    padding: .5rem;
+    border-radius: 6px;
+    background: var(--sage);
+    color: var(--dark-green);
+    text-align: center;
+}
+
 .hours-note {
     background: #f0f2eb;
     padding: 15px;
