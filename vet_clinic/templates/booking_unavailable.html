@@ -1,0 +1,29 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Unavailable</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <main class="intake-section">
+        <div class="intake-heading">
+            <h1>That Appointment Is No Longer Available</h1>
+            <p>
+                Sorry! That time may have just been booked.
+                Please return to the appointment calendar and
+                choose another available time.
+            </p>
+        </div>
+
+        <div class="intake-back">
+            <a href="{% url 'appointments' %}">← Return to Appointments</a>
+        </div>
+    </main>
+
+</body>
+</html>

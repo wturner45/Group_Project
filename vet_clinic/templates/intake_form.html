@@ -22,26 +22,37 @@
             </p>
         </div>
 
-        <div class="intake-card">
+        
+    <div class="intake-card">   
 
-            <form method="post">
-                {% csrf_token %}
+        {% if selected_date and selected_time %}
+            <div class="appointment-summary">
+                <h3>Your Selected Appointment</h3>
+                <p>{{ selected_date|date:"l, F j, Y" }}</p>
+                <p>{{ selected_time|time:"g:i A" }}</p>
+            </div>
+        {% endif %}
 
-                {% if form.errors %}
-                    <div class="form-errors">
-                        Please review the information below and correct any errors.
-                    </div>
-                {% endif %}
+        <form method="post">
+            {% csrf_token %}
 
-                {{ form.as_p }}
+            <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+            <input type="hidden" name="time" value="{{ selected_time|time:'H:i' }}">
 
-                <button type="submit" class="intake-submit">
-                    Continue
-                </button>
+            {% if form.errors %}
+                <div class="form-errors">
+                    Please review the information below and correct any errors.
+                </div>
+            {% endif %}
 
-            </form>
+            {{ form.as_p }}
 
-        </div>
+            <button type="submit" class="intake-submit">
+                Continue
+            </button>
+        </form>
+
+    </div>
 
         <div class="intake-back">
             <a href="{% url 'home' %}">← Back to Home</a>
