@@ -1,8 +1,6 @@
 from datetime import date, datetime, time
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
-
-from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
@@ -17,9 +15,17 @@ class AppointmentAvailabilityTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        user = get_user_model().objects.create_user(username="pet-owner")
-        owner = OwnerProfile.objects.create(user=user, address="10 Pet Lane", phone="555-0100")
-        cls.pet = Pet.objects.create(owner=owner, name="Pepper", species="Cat")
+        owner = OwnerProfile.objects.create(
+            name="Test Pet Owner",
+            email="owner@example.com",
+            address="10 Pet Lane",
+            phone="555-0100",
+        )
+        cls.pet = Pet.objects.create(
+            owner=owner,
+            name="Pepper",
+            species="Cat",
+        )
 
     def book(self, hour, minute):
         return Appointment.objects.create(

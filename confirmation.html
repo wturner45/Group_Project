@@ -1,16 +1,38 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Appointment Submission</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Confirmed</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-    <h1>Thank You!</h1>
-    <p>Your appointment request has been submitted successfully.</p>
-    <p>We appreciate you choosing our veterinary clinic!</p>
 
-    <a href="{% url 'home' %}">Return to Home</a>
+    <main class="intake-section">
+        <div class="intake-heading">
+            <h1>Thank You!</h1>
+            <p>Your appointment has been successfully booked.</p>
+        </div>
+
+        {% if appointment %}
+            <div class="intake-card">
+                <h2>Appointment Details</h2>
+
+                <p><strong>Pet:</strong> {{ appointment.pet.name }}</p>
+                <p><strong>Date:</strong> {{ appointment.scheduled_at|date:"l, F j, Y" }}</p>
+                <p><strong>Time:</strong> {{ appointment.scheduled_at|time:"g:i A" }}</p>
+                <p><strong>Reason:</strong> {{ appointment.get_visit_reason_display }}</p>
+
+                <p>We appreciate you choosing New Winchester Animal Clinic!</p>
+            </div>
+        {% endif %}
+
+        <div class="intake-back">
+            <a href="{% url 'home' %}">Return to Home</a>
+        </div>
+    </main>
+
 </body>
 </html>
