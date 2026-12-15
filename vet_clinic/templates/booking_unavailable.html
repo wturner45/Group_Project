@@ -1,29 +1,38 @@
 
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appointment Unavailable</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <main class="intake-section">
-        <div class="intake-heading">
-            <h1>That Appointment Is No Longer Available</h1>
+{% block title %}Appointment Unavailable | New Winchester Animal Clinic{% endblock %}
+
+{% block content %}
+
+<main class="intake-section">
+
+    <div class="intake-heading">
+        <span class="eyebrow">APPOINTMENT SCHEDULING</span>
+        <h1>That Time Is No Longer Available</h1>
+        <p>
+            Sorry! Someone may have booked that appointment
+            just before you. No worries—there are other times
+            you can check.
+        </p>
+    </div>
+
+    <div class="intake-card">
+        <div class="appointment-summary">
+            <h2>Let's Find Another Time</h2>
             <p>
-                Sorry! That time may have just been booked.
-                Please return to the appointment calendar and
-                choose another available time.
+                Return to the appointment calendar to view
+                the latest available openings.
             </p>
         </div>
 
         <div class="intake-back">
-            <a href="{% url 'appointments' %}">← Return to Appointments</a>
+            <a href="{% url 'appointments' %}" class="nav-button">
+                Return to Appointments
+            </a>
         </div>
-    </main>
+    </div>
 
-</body>
-</html>
+</main>
+
+{% endblock %}

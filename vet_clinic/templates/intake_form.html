@@ -1,34 +1,27 @@
 
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Schedule an Appointment</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}Schedule an Appointment | New Winchester Animal Clinic{% endblock %}
 
-    <main class="intake-section">
+{% block content %}
 
-        <div class="intake-heading">
-            <!--<span class="eyebrow">VETERINARY CARE</span>-->
-            <h1>Schedule an Appointment</h1>
-            <p>
-                Tell us a little about yourself and your pet.
-                We'll help you take the next step toward their care.
-            </p>
-        </div>
+<main class="intake-section">
 
-        
-    <div class="intake-card">   
+    <div class="intake-heading">
+        <span class="eyebrow">A LITTLE ABOUT YOU</span>
+        <h1>Let's Get to Know Your Pet</h1>
+        <p>
+            Tell us a little about yourself and your pet.
+            We'll use this information to prepare for your visit.
+        </p>
+    </div>
+
+    <div class="intake-card">
 
         {% if selected_date and selected_time %}
             <div class="appointment-summary">
-                <h3>Your Selected Appointment</h3>
-                <p>{{ selected_date|date:"l, F j, Y" }}</p>
+                <span class="eyebrow">YOUR SELECTED APPOINTMENT</span>
+                <h3>{{ selected_date|date:"l, F j, Y" }}</h3>
                 <p>{{ selected_time|time:"g:i A" }}</p>
             </div>
         {% endif %}
@@ -45,25 +38,92 @@
                 </div>
             {% endif %}
 
-            {{ form.as_p }}
+            <section class="form-section">
+                <h2>Your Information</h2>
+                <p>How can we reach you about your appointment?</p>
+
+                <div class="form-group">
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                    {{ form.name.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.address.label_tag }}
+                    {{ form.address }}
+                    {{ form.address.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.phone.label_tag }}
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>About Your Pet</h2>
+                <p>Tell us a little about the animal coming in for care.</p>
+
+                <div class="form-group">
+                    {{ form.pet_name.label_tag }}
+                    {{ form.pet_name }}
+                    {{ form.pet_name.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.pet_type.label_tag }}
+                    {{ form.pet_type }}
+                    {{ form.pet_type.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.pet_sex.label_tag }}
+                    {{ form.pet_sex }}
+                    {{ form.pet_sex.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.pet_age.label_tag }}
+                    {{ form.pet_age }}
+                    {{ form.pet_age.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.age_units.label_tag }}
+                    {{ form.age_units }}
+                    {{ form.age_units.errors }}
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Appointment Details</h2>
+                <p>What brings your pet in for a visit?</p>
+
+                <div class="form-group">
+                    {{ form.visit_reason.label_tag }}
+                    {{ form.visit_reason }}
+                    {{ form.visit_reason.errors }}
+                </div>
+            </section>
 
             <button type="submit" class="intake-submit">
-                Continue
+                Continue to Confirmation
             </button>
-        </form>
 
+        </form>
     </div>
 
-        <div class="intake-back">
-            <a href="{% url 'home' %}">← Back to Home</a>
-        </div>
+    <div class="intake-back">
+        <a href="{% url 'appointments' %}">← Back to Appointments</a>
+    </div>
 
-    </main>
+</main>
 
-    <footer class="footer">
-        <h3>Veterinary Care</h3>
-        <p>Helping your pets live happy, healthy lives.</p>
-    </footer>
-
-</body>
-</html>
+{% endblock %}

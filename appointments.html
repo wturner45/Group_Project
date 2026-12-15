@@ -1,193 +1,140 @@
 
-{% load static tz %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appointments | New Winchester Animal Clinic</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-</head>
+{% extends "base.html" %}
+{% load tz %}
 
-<body>
+{% block title %}Appointments | New Winchester Animal Clinic{% endblock %}
 
-<header class="top-bar">
-    <p>Comfort. Care. Compassion.</p>
-    <p>Danville, Indiana | (317) 539-6612</p>
-</header>
+{% block content %}
 
-<nav class="navbar">
-    <a href="{% url 'home' %}" class="logo">
-        New Winchester
-        <span>Animal Clinic</span>
-    </a>
+<section class="page-hero">
+    <span class="eyebrow">PLAN YOUR VISIT</span>
+    <h1>Schedule an Appointment</h1>
+    <p>We're looking forward to seeing you and your pet!</p>
+</section>
 
-    <div class="nav-links">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'services' %}">Our Services</a>
-        <a href="{% url 'appointments' %}">Appointments</a>
-        <a href="{% url 'about' %}">About Us</a>
-        <a href="{% url 'intake' %}">Client Intake</a>
-    </div>
+<section class="page-content">
 
-    <a href="{% url 'appointments' %}" class="nav-button">
-        Schedule a Visit
-    </a>
-</nav>
+    <!-- Online Appointment Scheduler -->
+    <section class="availability-panel" id="availability" aria-labelledby="availability-heading">
 
-
-<main>
-
-    <!-- Page Heading -->
-    <section class="page-hero">
-        <span class="eyebrow">PLAN YOUR VISIT</span>
-        <h1>Appointments</h1>
-        <p>We're looking forward to seeing you and your pet!</p>
-    </section>
-
-    <!-- Appointment Introduction -->
-    <section class="welcome-section">
-
-        <span class="eyebrow">YOUR PET'S HEALTH MATTERS</span>
-
-        <h2>Let's get your pet the care they deserve.</h2>
+        <span class="eyebrow">BOOK ONLINE</span>
+        <h2 id="availability-heading">Find an Available Appointment</h2>
 
         <p>
-            We want to make visiting our clinic as easy
-            as possible. Review our appointment information
-            and clinic hours before planning your visit.
+            Choose a date to see available appointment times.
+            Select an opening to continue to the client and pet intake form.
         </p>
 
-    </section>
-
-    <!-- Appointment Information -->
-    <section class="page-content">
-
-        <div class="appointment-layout">
-
-            <div class="appointment-intro">
-
-                <span class="eyebrow">SCHEDULING INFORMATION</span>
-
-                <h2>Need to schedule an appointment?</h2>
-
-                <p>
-                    Please contact our clinic by phone
-                    for appointment scheduling and questions
-                    about available services.
-                </p>
-
-                <p>
-                    Surgeries, dental treatments, and
-                    large animal services are by appointment only.
-                </p>
-
-                <a href="tel:3175396612" class="primary-button">
-                    Call (317) 539-6612
-                </a>
-
+        <form class="availability-form" method="get" action="{% url 'appointments' %}#availability">
+            <div>
+                {{ availability_form.date.label_tag }}
+                {{ availability_form.date }}
+                {{ availability_form.date.errors }}
             </div>
 
-            <div class="hours-card">
+            <button class="primary-button" type="submit">
+                Check Availability
+            </button>
+        </form>
 
-                <h3>Clinic Hours</h3>
+        {% if selected_date %}
+            <h3>{{ selected_date|date:"l, F j, Y" }}</h3>
 
-                <div class="hours-row">
-                    <span>Monday – Friday</span>
-                    <strong>8 AM – 4 PM</strong>
-                </div>
+            {% if slots %}
+                <p>
+                    Available appointment times are shown below.
+                    All times are Eastern.
+                </p>
 
-                <div class="hours-row">
-                    <span>Saturday</span>
-                    <strong>8 AM – 11 AM</strong>
-                </div>
+                {% localtime off %}
+                <ul class="availability-slots">
+                    {% for slot in slots %}
+                        <li>
+                            <time datetime="{{ slot|date:'c' }}">
+                                {{ slot|time:"g:i A" }}
+                            </time>
 
-                <div class="hours-row">
-                    <span>Sunday</span>
-                    <strong>Closed</strong>
-                </div>
+                            <a href="{% url 'book_appointment' %}?date={{ selected_date|date:'Y-m-d' }}&time={{ slot|date:'H:i' }}">
+                                Book This Time
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% endlocaltime %}
 
-                <div class="hours-note">
-                    Saturday walk-in registration is
-                    8 AM – 10 AM. Closed the first
-                    Saturday of each month.
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- Walk-In Information -->
-        <div class="appointment-info">
-
-            <span class="eyebrow">WALK-IN INFORMATION</span>
-
-            <h3>Walk-in Services</h3>
-
-            <p>
-                Walk-in services are available during
-                designated registration hours.
-            </p>
-
-            <p>
-                Monday – Friday: 11 AM – 2 PM
-            </p>
-
-            <p>
-                Saturday: 8 AM – 10 AM
-            </p>
-
-            <p>
-                Please contact the clinic to confirm
-                availability before visiting.
-            </p>
-
-        </div>
-
-        <section class="availability-panel" id="availability" aria-labelledby="availability-heading">
-            <h2 id="availability-heading">Appointment Availability</h2>
-            <form class="availability-form" method="get" action="{% url 'appointments' %}#availability">
-                <div>
-                    {{ availability_form.date.label_tag }}
-                    {{ availability_form.date }}
-                    {{ availability_form.date.errors }}
-                </div>
-                <button class="primary-button" type="submit">Check availability</button>
-            </form>
-            {% if selected_date %}
-                <h3>{{ selected_date|date:"l, F j, Y" }}</h3>
-                {% if slots %}
-                    <p>15-minute openings in clinic local time (Eastern). <a href="tel:3175396612">Call to book</a>.</p>
-                    {% localtime off %}
-                    <ul class="availability-slots">
-                        {% for slot in slots %}
-                            <li>
-                                <time datetime="{{ slot|date:'c' }}">{{ slot|time:"g:i A" }}</time>
-                                <a href="{% url 'book_appointment' %}?date={{ selected_date|date:'Y-m-d' }}&time={{ slot|date:'H:i' }}">
-                                    Book this time
-                                </a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                    {% endlocaltime %}
-                {% else %}
-                    <p>No appointment times are available for this date.</p>
-                {% endif %}
+            {% else %}
+                <p>
+                    No appointment times are available for this date.
+                    Please select another date or call the clinic with questions.
+                </p>
             {% endif %}
-        </section>
+        {% endif %}
 
     </section>
 
-</main>
+    <!-- Clinic Hours -->
+    <div class="appointment-layout">
 
-<footer class="footer">
-    <h3>New Winchester Animal Clinic</h3>
-    <p>7244 W. US Highway 36, Danville, IN 46122</p>
-    <p>(317) 539-6612</p>
-    <p class="copyright">
-        © 2026 New Winchester Animal Clinic
-    </p>
-</footer>
+        <div class="appointment-intro">
+            <span class="eyebrow">BEFORE YOUR VISIT</span>
+            <h2>Clinic Hours</h2>
 
-</body>
-</html>
+            <p>
+                Please review our regular clinic hours when planning
+                your appointment.
+            </p>
+
+            <p>
+                Surgeries, dental treatments, and large animal
+                services are by appointment only.
+            </p>
+        </div>
+
+        <div class="hours-card">
+            <h3>Regular Hours</h3>
+
+            <div class="hours-row">
+                <span>Monday – Friday</span>
+                <strong>8 AM – 4 PM</strong>
+            </div>
+
+            <div class="hours-row">
+                <span>Saturday</span>
+                <strong>8 AM – 11 AM</strong>
+            </div>
+
+            <div class="hours-row">
+                <span>Sunday</span>
+                <strong>Closed</strong>
+            </div>
+
+            <div class="hours-note">
+                Closed the first Saturday of each month.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Walk-In Information -->
+    <div class="appointment-info">
+        <span class="eyebrow">ADDITIONAL INFORMATION</span>
+        <h3>Walk-In Services</h3>
+
+        <p>
+            Walk-in services are available during designated
+            registration hours.
+        </p>
+
+        <p><strong>Monday – Friday:</strong> 11 AM – 2 PM</p>
+        <p><strong>Saturday:</strong> 8 AM – 10 AM</p>
+
+        <p>
+            Please contact the clinic at
+            <a href="tel:3175396612">(317) 539-6612</a>
+            to confirm availability before visiting.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}
