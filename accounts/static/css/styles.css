@@ -666,15 +666,16 @@ body {
     margin-top: 25px;
 }
 
-.intake-back a {
-    color: var(--green);
+.intake-back .nav-button {
+    display: inline-block;
+    color: white;
     text-decoration: none;
     font-weight: 600;
     font-size: 14px;
 }
 
-.intake-back a:hover {
-    color: var(--gold);
+.intake-back .nav-button:hover {
+    color: white;
 }
 /* FOOTER */
 .footer {
@@ -702,3 +703,9 @@ body {
     padding-top: 20px;
 }
 
+.intake-back .nav-button {
+    position: relative;
+    z-index: 2;
+    color: #ffffff !important;
+    isolation: isolate;
+}
