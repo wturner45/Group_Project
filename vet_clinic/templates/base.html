@@ -1,0 +1,57 @@
+```django
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}New Winchester Animal Clinic{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="top-bar">
+        <p>Comfort. Care. Compassion.</p>
+        <p>Danville, Indiana | (317) 539-6612</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            New Winchester
+            <span>Animal Clinic</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'services' %}">Our Services</a>
+            <a href="{% url 'appointments' %}">Appointments</a>
+            <a href="{% url 'about' %}">About Us</a>
+        </div>
+
+        <a href="{% url 'appointments' %}" class="nav-button">
+            Schedule a Visit
+        </a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <h3>New Winchester Animal Clinic</h3>
+        <p>Comfort. Care. Compassion.</p>
+        <p>7244 W. US Highway 36, Danville, IN 46122</p>
+        <p>(317) 539-6612</p>
+        <p class="copyright">© 2026 New Winchester Animal Clinic</p>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
+```
